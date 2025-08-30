@@ -1,0 +1,45 @@
+<h2 class="text-2xl font-semibold mb-4">
+  {{ id ? 'Editar alergia' : 'Nueva alergia' }}
+</h2>
+
+<div *ngIf="loading">Cargando…</div>
+<div *ngIf="!loading && error" class="text-red-600 mb-3">{{ error }}</div>
+
+<form *ngIf="!loading" [formGroup]="form" (ngSubmit)="save()" class="grid gap-3 max-w-xl">
+  <div class="grid gap-1">
+    <label>Nombre</label>
+    <input formControlName="nombre" />
+
+    
+    <small *ngIf="nombreCtrl.touched && nombreCtrl.hasError('required')" class="text-red-600">
+      Requerido
+    </small>
+    <small *ngIf="nombreCtrl.touched && nombreCtrl.hasError('maxlength')" class="text-red-600">
+      Máximo 100 caracteres
+    </small>
+    <small *ngIf="nombreCtrl.touched && nombreCtrl.hasError('whitespace')" class="text-red-600">
+      No debe estar vacío ni solo espacios
+    </small>
+  </div>
+
+  <div class="grid gap-1">
+    <label>Descripción</label>
+    <textarea formControlName="descripcion" rows="3"></textarea>
+
+
+    <small *ngIf="descripcionCtrl.touched && descripcionCtrl.hasError('maxlength')" class="text-red-600">
+      Máximo 500 caracteres
+    </small>
+  </div>
+
+  <div class="text-xs text-gray-500">
+    {{ nombreCtrl.value?.length || 0 }}/100 (Nombre) • {{ descripcionCtrl.value?.length || 0 }}/500 (Descripción)
+  </div>
+
+  <div class="flex gap-2 mt-2">
+   <button type="submit" [disabled]="loading || form.invalid" class="px-3 py-2 border rounded bg-blue-600 text-white">
+      {{ id ? 'Guardar cambios' : 'Crear' }}
+    </button>
+    <a routerLink="/admin/alergia/list" class="px-3 py-2 border rounded btn">Cancelar</a>
+  </div>
+</form>

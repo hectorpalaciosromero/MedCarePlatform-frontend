@@ -1,0 +1,49 @@
+<h2 class="text-2xl font-semibold mb-4">Entradas del expediente</h2>
+
+<div *ngIf="loading">Cargando…</div>
+<div *ngIf="!loading && error" class="text-red-600 mb-3">{{ error }}</div>
+
+<div class="mb-3 flex gap-2" *ngIf="!loading && !error">
+  <!-- usar routerLink y mandar expedienteId como query param -->
+  <a class="px-3 py-2 border rounded"
+     [routerLink]="['/admin/entrada-expediente/list/add']"
+     [queryParams]="{ expedienteId: expedienteId }">
+    + Nueva entrada
+  </a>
+</div>
+
+<table *ngIf="!loading && !error" class="w-full border-collapse">
+  <thead>
+    <tr>
+      <th class="text-left border-b p-2">ID</th>
+      <th class="text-left border-b p-2">Fecha</th>
+      <th class="text-left border-b p-2">Tipo</th>
+      <th class="text-left border-b p-2">Título</th>
+      <th class="text-left border-b p-2">Médico (ID)</th>
+      <th class="text-left border-b p-2">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let e of data; trackBy: trackById">
+      <td class="border-b p-2">{{ e.id }}</td>
+      <td class="border-b p-2">{{ e.fecha || '-' }}</td>
+      <td class="border-b p-2">{{ e.tipo || '-' }}</td>
+      <td class="border-b p-2">{{ e.titulo || '-' }}</td>
+      <td class="border-b p-2">{{ e.medicoId }}</td>
+      <td class="border-b p-2 space-x-3">
+        <a class="underline"
+           [routerLink]="['/admin/entrada-expediente/list/edit', e.id]"
+           [queryParams]="{ expedienteId: expedienteId }">
+          Editar
+        </a>
+
+        <button
+          class="px-2 py-1 border rounded text-red-700"
+          (click)="delete(e.id!)"
+          [disabled]="deleting[e.id!] || loading">
+          {{ deleting[e.id!] ? 'Eliminando…' : 'Eliminar' }}
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>

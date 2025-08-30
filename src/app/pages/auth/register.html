@@ -1,0 +1,80 @@
+<span class="badge">Registro</span>
+<h2 class="title">Crear cuenta</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="grid3">
+    <div>
+      <input formControlName="username" placeholder="Usuario" />
+      <small *ngIf="hasError('username','required')" class="err">Usuario es obligatorio</small>
+      <small *ngIf="hasError('username','minlength')" class="err">Mínimo 3 caracteres</small>
+    </div>
+
+    <div>
+      <input formControlName="email" type="email" placeholder="Email" />
+      <small *ngIf="hasError('email','required')" class="err">Email es obligatorio</small>
+      <small *ngIf="hasError('email','email')" class="err">Email inválido</small>
+    </div>
+
+    <div>
+      <input formControlName="password" type="password" placeholder="Contraseña" />
+      <small *ngIf="hasError('password','required')" class="err">Contraseña obligatoria</small>
+      <small *ngIf="hasError('password','minlength')" class="err">Mínimo 6 caracteres</small>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="grid4">
+    <div>
+      <input formControlName="nombre" placeholder="Nombre" />
+      <small *ngIf="hasError('nombre','required')" class="err">Nombre obligatorio</small>
+    </div>
+    <div>
+      <input formControlName="apellido" placeholder="Apellido" />
+      <small *ngIf="hasError('apellido','required')" class="err">Apellido obligatorio</small>
+    </div>
+    <div>
+      <input formControlName="numeroIdentificacion" placeholder="N° Identificación" />
+      <small *ngIf="hasError('numeroIdentificacion','required')" class="err">N° Identificación obligatorio</small>
+    </div>
+    <div>
+      <input formControlName="fechaNacimiento" type="date" />
+      <small *ngIf="hasError('fechaNacimiento','required')" class="err">Fecha de nacimiento obligatoria</small>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <input formControlName="telefono" placeholder="Teléfono (opcional)" />
+    <input formControlName="direccion" placeholder="Dirección (opcional)" />
+  </div>
+
+  <div class="alergias">
+    <label class="checkline">
+      <input type="checkbox" formControlName="hasAlergias" />
+      ¿Tiene alergias?
+    </label>
+
+    <div class="alergias-grid" *ngIf="form.get('hasAlergias')?.value">
+      <label *ngFor="let a of alergias; trackBy: trackAlergiaId" class="alergia-item">
+        <input type="checkbox"
+               [checked]="isChecked(a.id)"
+               (change)="onToggleAlergia(a.id, $any($event.target).checked)" />
+        <span class="nombre">{{ a.nombre }}</span>
+        <small class="desc" *ngIf="a.descripcion">— {{ a.descripcion }}</small>
+      </label>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit" [disabled]="form.invalid || loading">
+      {{ loading ? 'Registrando…' : 'Registrarme' }}
+    </button>
+
+    <a routerLink="/login">¿Ya tienes cuenta? Inicia sesión</a>
+    <!-- Opcional: volver al inicio del admin -->
+    <a routerLink="/admin">Volver al inicio</a>
+  </div>
+
+  <p *ngIf="msg" class="ok">{{ msg }}</p>
+  <p *ngIf="error" class="err">{{ error }}</p>
+</form>

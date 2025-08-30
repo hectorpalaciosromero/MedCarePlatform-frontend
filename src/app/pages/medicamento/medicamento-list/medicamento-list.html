@@ -1,0 +1,34 @@
+<h2 class="text-2xl font-semibold mb-4">Medicamentos</h2>
+
+<div *ngIf="loading">Cargando…</div>
+<div *ngIf="!loading && error" class="text-red-600 mb-3">{{ error }}</div>
+
+<div class="mb-3">
+  <a routerLink="/admin/medicamento/list/add" class="px-3 py-2 border rounded">+ Nuevo medicamento</a>
+</div>
+
+<table *ngIf="!loading && !error" class="w-full border-collapse">
+  <thead>
+    <tr>
+      <th class="text-left border-b p-2">ID</th>
+      <th class="text-left border-b p-2">Nombre</th>
+      <th class="text-left border-b p-2">Descripción</th>
+      <th class="text-left border-b p-2"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let m of data; trackBy: trackById">
+      <td class="border-b p-2">{{ m.id }}</td>
+      <td class="border-b p-2">{{ m.nombre }}</td>
+      <td class="border-b p-2">{{ m.descripcion || '-' }}</td>
+      <td class="border-b p-2">
+        <a [routerLink]="['/admin/medicamento/list/edit', m.id]" class="underline">Editar</a>
+        &nbsp;|&nbsp;
+        <button type="button" (click)="remove(m.id)" class="underline">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+  <button class="btn btn-secondary" (click)="volverAlInicio()">
+  ⬅ Volver al inicio
+</button>
+</table>

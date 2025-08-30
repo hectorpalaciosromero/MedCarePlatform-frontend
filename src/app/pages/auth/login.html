@@ -1,0 +1,31 @@
+<div class="auth-bg d-flex align-items-center justify-content-center min-vh-100">
+  <div class="card login-card shadow-lg border-0 rounded-4">
+    <div class="card-body p-4 p-md-5">
+      <div class="text-center mb-4">
+        <div class="brand-pill mx-auto mb-3">🩺</div>
+        <h2 class="fw-bold mb-1">Iniciar sesión</h2>
+        <p class="text-secondary m-0">Accede al panel de administración</p>
+      </div>
+
+      <div *ngIf="error" class="alert alert-danger mb-4">{{ error }}</div>
+
+      <form (ngSubmit)="submit()">
+        <div class="form-floating mb-3">
+          <input [(ngModel)]="username" name="username" type="text" class="form-control form-control-lg" id="usernameInput" placeholder="Usuario" required>
+          <label for="usernameInput">Usuario</label>
+        </div>
+
+        <div class="form-floating mb-3">
+          <input [(ngModel)]="password" name="password" type="password" class="form-control form-control-lg" id="passwordInput" placeholder="Contraseña" required>
+          <label for="passwordInput">Contraseña</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">Entrar</button>
+
+        <div class="text-center">
+          <a routerLink="/register" class="link-primary text-decoration-none">¿No tienes cuenta? Regístrate</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<h2 class="mb-4 fw-bold text-center">Alergias</h2>
+
+<div *ngIf="loading" class="container">
+  <div class="alert alert-info">Cargando…</div>
+</div>
+
+<div *ngIf="!loading && error" class="container">
+  <div class="alert alert-danger mb-3">{{ error }}</div>
+</div>
+
+<div class="container" *ngIf="!loading && !error">
+  <div class="card shadow-lg border-0 rounded-4 mb-4 toolbar-card">
+    <div class="card-body d-flex flex-wrap gap-2 align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge text-bg-primary rounded-pill px-3 py-2">Total: {{ alergias.length }}</span>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <div class="input-group">
+          <span class="input-group-text bg-white">🔎</span>
+          <input type="text" class="form-control" placeholder="Buscar por nombre o descripción">
+        </div>
+        <a routerLink="/admin/alergia/list/add" class="btn btn-primary fw-bold">+ Nueva alergia</a>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="alergias.length === 0" class="card shadow-sm border-0 rounded-4 empty-card">
+    <div class="card-body text-center py-5">
+      <div class="display-6 mb-2">🤍</div>
+      <h5 class="fw-semibold mb-2">Sin alergias registradas</h5>
+      <p class="text-muted mb-4">Agrega tu primera alergia para empezar.</p>
+      <a routerLink="/admin/alergia/list/add" class="btn btn-primary fw-bold">Crear alergia</a>
+    </div>
+  </div>
+
+  <div *ngIf="alergias.length > 0" class="card shadow-lg border-0 rounded-4">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 elegant-table">
+        <thead class="table-light sticky-top">
+          <tr>
+            <th class="text-nowrap">ID</th>
+            <th class="text-nowrap">Nombre</th>
+            <th class="text-nowrap">Descripción</th>
+            <th class="text-end text-nowrap">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of alergias; trackBy: trackById">
+            <td class="fw-semibold text-secondary">{{ a.id }}</td>
+            <td class="fw-semibold">
+              <span class="chip chip-lila">{{ a.nombre }}</span>
+            </td>
+            <td class="text-muted">
+              {{ a.descripcion || '—' }}
+            </td>
+            <td class="text-end">
+              <div class="btn-group" role="group">
+                <button type="button" class="btn btn-outline-secondary btn-sm px-3" (click)="onEdit(a)">Editar</button>
+                <button type="button" class="btn btn-danger btn-sm px-3" (click)="onDelete(a)">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<button class="btn btn-secondary" (click)="volverAlInicio()">
+  ⬅ Volver al inicio
+</button>

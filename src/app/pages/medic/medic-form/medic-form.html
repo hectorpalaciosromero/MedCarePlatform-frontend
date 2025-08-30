@@ -1,0 +1,180 @@
+<h2 class="text-2xl font-semibold mb-4">
+  {{ id ? 'Editar médico' : 'Nuevo médico' }}
+</h2>
+
+<div *ngIf="loading">Cargando…</div>
+<div *ngIf="!loading && error" class="text-red-600 mb-3">{{ error }}</div>
+
+<form *ngIf="!loading" [formGroup]="form" (ngSubmit)="save()" class="space-y-6">
+
+  <fieldset class="border rounded p-4">
+    <legend class="px-2 font-medium">Cuenta de acceso del médico</legend>
+    <p class="text-sm text-gray-600 mb-3">
+      En <strong>creación</strong>, usuario y contraseña son obligatorios. En <strong>edición</strong>, se muestran en solo lectura.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm mb-1">Usuario</label>
+        <input class="w-full border rounded px-3 py-2"
+               formControlName="usuarioUsername"
+               placeholder="jmedina" />
+        <small class="text-red-600" *ngIf="!id && f.usuarioUsername.touched && f.usuarioUsername.invalid">
+          El usuario es obligatorio
+        </small>
+      </div>
+
+      <div>
+        <label class="block text-sm mb-1">Contraseña</label>
+        <input class="w-full border rounded px-3 py-2"
+               type="password"
+               formControlName="usuarioPassword"
+               placeholder="••••••••" />
+        <small class="text-red-600" *ngIf="!id && f.usuarioPassword.touched && f.usuarioPassword.invalid">
+          La contraseña es obligatoria (mín. 6)
+        </small>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="border rounded p-4">
+    <legend class="px-2 font-medium">Datos del médico</legend>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm mb-1">Nombre</label>
+        <input class="w-full border rounded px-3 py-2" formControlName="nombre" />
+        <small class="text-red-600" *ngIf="f.nombre.touched && f.nombre.hasError('required')">
+          El nombre es obligatorio
+        </small>
+      </div>
+
+      <div>
+        <label class="block text-sm mb-1">Apellido</label>
+        <input class="w-full border rounded px-3 py-2" formControlName="apellido" />
+        <small class="text-red-600" *ngIf="f.apellido.touched && f.apellido.hasError('required')">
+          El apellido es obligatorio
+        </small>
+      </div>
+
+      <div>
+        <label class="block text-sm mb-1">Número de Licencia</label>
+        <input class="w-full border rounded px-3 py-2" formControlName="numeroLicencia" />
+        <div class="text-red-600 text-sm mt-1">
+          <small *ngIf="f.numeroLicencia.touched && f.numeroLicencia.hasError('required')">
+            El número de licencia es obligatorio
+          </small>
+          <small *ngIf="f.numeroLicencia.errors?.['licenciaExiste']">
+            Esta licencia ya está registrada
+          </small>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm mb-1">Teléfono</label>
+        <input class="w-full border rounded px-3 py-2" formControlName="telefono" />
+        <small class="text-red-600" *ngIf="f.telefono.touched && (f.telefono.hasError('minlength') || f.telefono.hasError('maxlength') || f.telefono.hasError('pattern'))">
+          Teléfono inválido (9 dígitos)
+        </small>
+      </div>
+
+      <div>
+        <label class="block text-sm mb-1">Email</label>
+        <input class="w-full border rounded px-3 py-2" formControlName="email" />
+        <small class="text-red-600" *ngIf="f.email.touched && f.email.hasError('email')">
+          Email inválido
+        </small>
+      </div>
+
+      <div>
+        <label class="block text-sm mb-1">Especialidad</label>
+        <select class="w-full border rounded px-3 py-2" formControlName="especialidad">
+          <option [ngValue]="''" disabled>Seleccione…</option>
+          <option *ngFor="let e of especialidades" [value]="e">{{ e }}</option>
+        </select>
+        <small class="text-red-600" *ngIf="f.especialidad.touched && f.especialidad.hasError('required')">
+          La especialidad es obligatoria
+        </small>
+      </div>
+
+      <div>
+        <label class="block text-sm mb-1">Estado</label>
+        <select class="w-full border rounded px-3 py-2" formControlName="estado">
+          <option *ngFor="let s of estados" [value]="s">{{ s }}</option>
+        </select>
+        <small class="text-red-600" *ngIf="f.estado.touched && f.estado.hasError('required')">
+          El estado es obligatorio
+        </small>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <input type="checkbox" formControlName="disponible" />
+        <label>Disponible</label>
+      </div>
+
+      <div>
+        <label class="block text-sm mb-1">Tarifa Consulta</label>
+        <input class="w-full border rounded px-3 py-2" type="number" step="0.01" formControlName="tarifaConsulta" />
+        <small class="text-red-600" *ngIf="f.tarifaConsulta.touched && f.tarifaConsulta.hasError('min')">
+          La tarifa no puede ser negativa
+        </small>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- Horarios -->
+  <fieldset class="border rounded p-4">
+    <legend class="px-2 font-medium">Horarios</legend>
+
+    <div class="mb-3">
+      <button type="button" class="px-3 py-1 border rounded" (click)="addHorario()">+ Añadir horario</button>
+    </div>
+
+    <div class="space-y-3" *ngIf="horariosFA.controls.length; else sinHorarios">
+      <div class="border rounded p-3" *ngFor="let h of horariosFA.controls; let i = index" [formGroup]="h">
+        <div class="grid md:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-sm mb-1">Día</label>
+            <select class="w-full border rounded px-3 py-2" formControlName="dia">
+              <option *ngFor="let d of dias" [value]="d">{{ d }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm mb-1">Hora inicio</label>
+            <input class="w-full border rounded px-3 py-2" type="time" formControlName="horaInicio" />
+          </div>
+          <div>
+            <label class="block text-sm mb-1">Hora fin</label>
+            <input class="w-full border rounded px-3 py-2" type="time" formControlName="horaFin" />
+          </div>
+          <div class="flex items-end">
+            <button type="button" class="px-3 py-1 border rounded" (click)="removeHorario(i)">Eliminar</button>
+          </div>
+        </div>
+
+        <div class="text-red-600 text-sm mt-2" *ngIf="h.errors as errs">
+          <span *ngIf="errs['horaInicioMin']">
+            La hora de inicio no puede ser antes de {{ errs['horaInicioMin'].min }}
+          </span>
+          <span *ngIf="errs['horaFinMax']">
+            La hora de fin no puede ser después de {{ errs['horaFinMax'].max }}
+          </span>
+          <span *ngIf="errs['timeOrder']">
+            La hora de fin debe ser mayor que la de inicio
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #sinHorarios>
+      <p class="text-sm text-gray-600">No hay horarios. Agrega al menos uno si corresponde.</p>
+    </ng-template>
+  </fieldset>
+
+  <div class="flex gap-3">
+    <button class="px-4 py-2 bg-blue-600 text-white rounded" type="submit">
+      {{ id ? 'Guardar cambios' : 'Crear médico' }}
+    </button>
+    <button class="px-4 py-2 border rounded" type="button" (click)="cancel()">Cancelar</button>
+  </div>
+</form>

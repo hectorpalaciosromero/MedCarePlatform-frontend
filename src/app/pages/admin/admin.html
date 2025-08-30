@@ -1,0 +1,64 @@
+<h1 class="mb-4 fw-bold text-center">Panel de Administración</h1>
+
+<div class="container">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <a class="card h-100 text-decoration-none shadow-sm" routerLink="/admin/patient/list">
+        <div class="card-body text-center">
+          <h3 class="mb-2">👥 Pacientes</h3>
+          <p class="text-muted">Ver y administrar pacientes</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a class="card h-100 text-decoration-none shadow-sm" routerLink="/admin/medic/list">
+        <div class="card-body text-center">
+          <h3 class="mb-2">🩺 Médicos</h3>
+          <p class="text-muted">Ver y administrar médicos y horarios</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a class="card h-100 text-decoration-none shadow-sm" routerLink="/admin/cita/list">
+        <div class="card-body text-center">
+          <h3 class="mb-2">📅 Citas</h3>
+          <p class="text-muted">Ver y administrar citas médicas</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a class="card h-100 text-decoration-none shadow-sm" routerLink="/admin/medicamento/list">
+        <div class="card-body text-center">
+          <h3 class="mb-2">💊 Medicamentos</h3>
+          <p class="text-muted">Ver y administrar medicamentos</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a class="card h-100 text-decoration-none shadow-sm" routerLink="/admin/receta/list">
+        <div class="card-body text-center">
+          <h3 class="mb-2">📝 Recetas</h3>
+          <p class="text-muted">Ver y administrar recetas médicas</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a class="card h-100 text-decoration-none shadow-sm" routerLink="/admin/expediente-medico/list">
+        <div class="card-body text-center">
+          <h3 class="mb-2">📂 Historial Clínico</h3>
+          <p class="text-muted">Ver y administrar expedientes</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a class="card h-100 text-decoration-none shadow-sm" routerLink="/admin/alergia/list">
+        <div class="card-body text-center">
+          <h3 class="mb-2">🤧 Alergias</h3>
+          <p class="text-muted">Ver y administrar alergias</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

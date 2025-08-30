@@ -1,0 +1,50 @@
+<h2 class="text-2xl font-semibold mb-4">Recetas</h2>
+
+<div *ngIf="loading">Cargando…</div>
+<div *ngIf="!loading && error" class="text-red-600 mb-3">{{ error }}</div>
+
+<div class="mb-3 flex gap-2">
+  <a routerLink="/admin/receta/list/add" class="px-3 py-2 border rounded">
+    + Nueva receta
+  </a>
+</div>
+
+<table *ngIf="!loading && !error" class="w-full border-collapse">
+  <thead>
+    <tr>
+      <th class="text-left border-b p-2">ID</th>
+      <th class="text-left border-b p-2">Paciente</th>
+      <th class="text-left border-b p-2">Médico</th>
+      <th class="text-left border-b p-2">Emisión</th>
+      <th class="text-left border-b p-2">Caducidad</th>
+      <th class="text-left border-b p-2">Indicaciones</th>
+      <th class="text-left border-b p-2">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let r of data; trackBy: trackById">
+      <td class="border-b p-2">{{ r.id }}</td>
+      <td class="border-b p-2">{{ r.pacienteId }}</td>
+      <td class="border-b p-2">{{ r.medicoId }}</td>
+      <td class="border-b p-2">{{ r.fechaEmision }}</td>
+      <td class="border-b p-2">{{ r.fechaCaducidad || '-' }}</td>
+      <td class="border-b p-2">{{ r.indicaciones || '-' }}</td>
+
+      <!-- SOLO UN <td> PARA ACCIONES (sin anidar otro <td>) -->
+      <td class="border-b p-2 space-x-3">
+        <a [routerLink]="['/admin/receta/list/edit', r.id]" class="underline">Editar</a>
+        |
+        <button
+          type="button"
+          class="px-2 py-1 border rounded text-red-700"
+          (click)="deleteReceta(r.id)"
+          [disabled]="deleting[r.id] || loading">
+          {{ deleting[r.id] ? 'Eliminando…' : 'Eliminar' }}
+        </button>
+      </td>
+    </tr>
+  </tbody>
+  <button class="btn btn-secondary" (click)="volverAlInicio()">
+  ⬅ Volver al inicio
+</button>
+</table>

@@ -1,0 +1,76 @@
+<h1>Nueva cita</h1>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <label>Paciente
+    <select formControlName="pacienteId">
+      <option [ngValue]="null">— Selecciona —</option>
+      <option *ngFor="let p of pacientes" [ngValue]="p.id">
+        {{ p.nombre }} {{ p.apellido || '' }}
+      </option>
+    </select>
+  </label>
+
+  <label>Médico
+    <select formControlName="medicoId">
+      <option [ngValue]="null">— Selecciona —</option>
+      <option *ngFor="let m of medicos" [ngValue]="m.id">
+        {{ m.nombre }} {{ m.apellido || '' }}
+      </option>
+    </select>
+  </label>
+
+  <label>Fecha
+    <input type="date" formControlName="fecha">
+  </label>
+
+  <label>Hora
+    <select formControlName="hora">
+      <option value="">— Selecciona —</option>
+      <option *ngFor="let s of slots"
+              [value]="s.hora"
+              [disabled]="!s.disponible"
+              [ngClass]="{busy: !s.disponible}">
+        {{ s.hora }} <span *ngIf="!s.disponible"> (ocupada)</span>
+      </option>
+    </select>
+  </label>
+
+  <label>Estado
+    <select formControlName="estado">
+      <option [ngValue]="'PROGRAMADA'">PROGRAMADA</option>
+      <option [ngValue]="'CANCELADA'">CANCELADA</option>
+      <option [ngValue]="'COMPLETADA'">COMPLETADA</option>
+    </select>
+  </label>
+
+  <label>Motivo
+    <input type="text" formControlName="motivo">
+  </label>
+
+  <label>Tarifa aplicada
+    <input type="number" step="0.01" min="0" formControlName="tarifaAplicada">
+  </label>
+
+  <div class="acciones">
+    <button type="submit" [disabled]="loading">Guardar</button>
+    <button type="button" (click)="cancel()">Cancelar</button>
+  </div>
+</form>
+
+<h3>Disponibilidad</h3>
+<div class="slots">
+  <button type="button"
+          *ngFor="let s of slots; trackBy: trackSlot"
+          (click)="s.disponible && form.patchValue({hora: s.hora})"
+          [disabled]="!s.disponible"
+          [class.busy]="!s.disponible"
+          [class.selected]="form.value.hora === s.hora">
+    {{ s.hora }}
+  </button>
+</div>
+
+<button class="btn btn-secondary" (click)="volverAlInicio()">
+  ⬅ Volver al inicio
+</button>
+
+<div class="error" *ngIf="error">{{ error }}</div>

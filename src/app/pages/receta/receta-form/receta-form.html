@@ -1,0 +1,73 @@
+<h2 class="text-2xl font-semibold mb-4">{{ id ? 'Editar receta' : 'Nueva receta' }}</h2>
+
+<div *ngIf="loading">Guardando/cargando…</div>
+<div *ngIf="!loading && error" class="text-red-600 mb-3">{{ error }}</div>
+
+<form *ngIf="!loading" [formGroup]="form" (ngSubmit)="save()" class="grid gap-3 max-w-3xl">
+  <div class="grid gap-1">
+    <label>Paciente</label>
+    <select formControlName="pacienteId">
+      <option [ngValue]="null">-- Seleccione --</option>
+      <option *ngFor="let p of pacientes" [value]="p.id">{{ p.nombre }} {{ p.apellido }}</option>
+    </select>
+  </div>
+
+  <div class="grid gap-1">
+    <label>Médico</label>
+    <select formControlName="medicoId">
+      <option [ngValue]="null">-- Seleccione --</option>
+      <option *ngFor="let m of medicos" [value]="m.id">
+        {{ m.nombre }} {{ m.apellido }} {{ m.especialidad ? '(' + m.especialidad + ')' : '' }}
+      </option>
+    </select>
+  </div>
+
+  <div class="grid gap-1">
+    <label>Fecha de emisión</label>
+    <input type="date" formControlName="fechaEmision" />
+  </div>
+
+  <div class="grid gap-1">
+    <label>Fecha de caducidad</label>
+    <input type="date" formControlName="fechaCaducidad" />
+  </div>
+
+  <div class="grid gap-1">
+    <label>Indicaciones</label>
+    <textarea formControlName="indicaciones" rows="3" placeholder="Tomar con alimentos…"></textarea>
+  </div>
+
+  <fieldset class="border rounded p-3">
+    <legend class="font-semibold">Ítems / Medicamentos</legend>
+
+    <div formArrayName="items" class="grid gap-2">
+      <div *ngFor="let it of items.controls; let i = index" [formGroupName]="i" class="grid gap-2 md:grid-cols-5 items-center">
+        <select formControlName="medicamentoId">
+          <option [ngValue]="null">-- Medicamento --</option>
+          <option *ngFor="let m of medicamentosCat" [value]="m.id">{{ m.nombre }}</option>
+        </select>
+        <input placeholder="Dosis" formControlName="dosis" />
+        <input placeholder="Frecuencia" formControlName="frecuencia" />
+        <span></span>
+        <button type="button" (click)="removeItem(i)" [disabled]="items.length===1" class="px-3 py-2 border rounded">– Quitar</button>
+      </div>
+    </div>
+
+    <button type="button" (click)="addItem()" class="mt-2 px-3 py-2 border rounded">+ Agregar medicamento</button>
+  </fieldset>
+
+  <div class="grid gap-1">
+    <label>Observaciones</label>
+    <textarea formControlName="observaciones" rows="2"></textarea>
+  </div>
+
+  <div class="flex gap-2 mt-2">
+    <button type="submit" class="px-3 py-2 border rounded bg-blue-600 text-white">
+      {{ id ? 'Guardar cambios' : 'Crear receta' }}
+    </button>
+    <a routerLink="/admin/receta/list" class="px-3 py-2 border rounded">Cancelar</a>
+  </div>
+   <button class="btn btn-secondary" (click)="volverAlInicio()">
+  ⬅ Volver al inicio
+</button>
+</form>

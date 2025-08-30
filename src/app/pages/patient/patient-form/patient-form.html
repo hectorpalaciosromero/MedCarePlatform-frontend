@@ -1,0 +1,73 @@
+<h2 class="text-2xl font-semibold mb-4">
+  {{ id ? 'Editar paciente' : 'Nuevo paciente' }}
+</h2>
+
+<div *ngIf="loading">Cargando…</div>
+<div *ngIf="!loading && error" class="text-red-600 mb-3">{{ error }}</div>
+
+<form *ngIf="!loading" [formGroup]="form" (ngSubmit)="save()" class="grid gap-3 max-w-2xl">
+  <div class="grid gap-1">
+    <label>Nombre</label>
+    <input formControlName="nombre" />
+    <small *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched" class="text-red-600">Requerido</small>
+  </div>
+
+  <div class="grid gap-1">
+    <label>Apellido</label>
+    <input formControlName="apellido" />
+    <small *ngIf="form.get('apellido')?.invalid && form.get('apellido')?.touched" class="text-red-600">Requerido</small>
+  </div>
+
+  <div class="grid gap-1">
+    <label>Número de identificación</label>
+    <input formControlName="numeroIdentificacion" />
+    <small *ngIf="form.get('numeroIdentificacion')?.invalid && form.get('numeroIdentificacion')?.touched" class="text-red-600">Requerido</small>
+  </div>
+
+  <div class="grid gap-1">
+    <label>Fecha de nacimiento</label>
+    <input type="date" formControlName="fechaNacimiento" />
+    <small *ngIf="form.get('fechaNacimiento')?.invalid && form.get('fechaNacimiento')?.touched" class="text-red-600">Requerido</small>
+  </div>
+
+  <div class="grid gap-1">
+    <label>Teléfono</label>
+    <input formControlName="telefono" />
+  </div>
+
+  <div class="grid gap-1">
+    <label>Dirección</label>
+    <textarea formControlName="direccion" rows="2"></textarea>
+  </div>
+
+  <!-- ===== ALERGIAS ===== -->
+  <div class="grid gap-1">
+    <label>
+      <input type="checkbox" formControlName="tieneAlergias" />
+      ¿Tiene alergias?
+    </label>
+  </div>
+
+  <div *ngIf="form.get('tieneAlergias')?.value" class="alergias-box">
+    <label class="block mb-1 text-sm">Seleccione alergias</label>
+
+    <div class="alergias-grid">
+      <label *ngFor="let a of alergias; trackBy: trackAlergiaId" class="alergia-pill">
+        <input
+          type="checkbox"
+          [checked]="isChecked(a.id)"
+          (change)="onToggleAlergia(a.id, $event.target.checked)"
+        />
+        <span>{{ a.nombre }}</span>
+      </label>
+    </div>
+  </div>
+  <!-- ===== /ALERGIAS ===== -->
+
+  <div class="flex gap-2 mt-2">
+    <button type="submit" [disabled]="loading" class="px-3 py-2 border rounded bg-blue-600 text-white">
+      {{ id ? 'Guardar cambios' : 'Crear' }}
+    </button>
+    <a routerLink="/admin/patient/list" class="px-3 py-2 border rounded">Cancelar</a>
+  </div>
+</form>

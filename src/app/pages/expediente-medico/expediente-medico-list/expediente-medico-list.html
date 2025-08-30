@@ -1,0 +1,47 @@
+<h2 class="text-2xl font-semibold mb-4">Expedientes médicos</h2>
+
+<div *ngIf="loading">Cargando…</div>
+<div *ngIf="!loading && error" class="text-red-600 mb-3">{{ error }}</div>
+
+<div class="mb-3">
+  <a routerLink="/admin/expediente-medico/list/add" class="px-3 py-2 border rounded">
+    + Nuevo expediente
+  </a>
+</div>
+
+<table *ngIf="!loading && !error" class="w-full border-collapse">
+  <thead>
+    <tr>
+      <th class="text-left border-b p-2">ID</th>
+      <th class="text-left border-b p-2">Paciente</th>
+      <th class="text-left border-b p-2">Tipo sangre</th>
+      <th class="text-left border-b p-2">Altura (m)</th>
+      <th class="text-left border-b p-2">Peso (kg)</th>
+      <th class="text-left border-b p-2">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let e of data; trackBy: trackById">
+      <td class="border-b p-2">{{ e.id }}</td>
+      <td class="border-b p-2">{{ pacNames[e.pacienteId] || e.pacienteId }}</td>
+      <td class="border-b p-2">{{ e.tipoSangre || '-' }}</td>
+      <td class="border-b p-2">{{ e.altura ?? '-' }}</td>
+      <td class="border-b p-2">{{ e.peso ?? '-' }}</td>
+  
+    <button class="underline" (click)="goEntradas(e.id!)">Ver entradas</button>
+
+      <td class="border-b p-2 space-x-3">
+        <a [routerLink]="['/admin/expediente-medico/list/edit', e.id]" class="underline">Editar</a>
+        <button class="px-2 py-1 border rounded text-red-700"
+                (click)="delete(e.id!)"
+                [disabled]="deleting[e.id!] || loading">
+          {{ deleting[e.id!] ? 'Eliminando…' : 'Eliminar' }}
+        </button>
+      </td>
+    </tr>
+  </tbody>
+ <button class="btn btn-secondary" (click)="volverAlInicio()">
+  ⬅ Volver al inicio
+</button>
+
+</table>

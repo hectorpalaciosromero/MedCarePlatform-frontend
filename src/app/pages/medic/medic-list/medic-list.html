@@ -1,0 +1,40 @@
+<h1 class="text-xl font-semibold mb-4">Médicos</h1>
+
+<div *ngIf="loading">Cargando…</div>
+<div *ngIf="!loading && error" class="text-red-600 mb-3">{{ error }}</div>
+
+<div class="mb-3">
+  <button class="px-3 py-2 bg-blue-600 text-white rounded" (click)="onCreate()">+ Nuevo</button>
+</div>
+
+<table class="w-full border-collapse" *ngIf="!loading">
+  <thead>
+    <tr class="bg-gray-100">
+      <th class="border p-2 text-left">ID</th>
+      <th class="border p-2 text-left">Nombre</th>
+      <th class="border p-2 text-left">Especialidad</th>
+      <th class="border p-2 text-left">Estado</th>
+      <th class="border p-2 text-left">Usuario</th>
+      <th class="border p-2">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let m of medicos; trackBy: trackById">
+      <td class="border p-2">{{ m.id }}</td>
+      <td class="border p-2">{{ m.nombre }} {{ m.apellido }}</td>
+      <td class="border p-2">{{ m.especialidad || '—' }}</td>
+      <td class="border p-2">{{ m.estado || '—' }}</td>
+      <!--  mostrará el username si el backend lo devuelve dentro de m.usuario -->
+       <td class="border p-2">{{ m.usuario?.username || '—' }}</td>
+      <td class="border p-2 text-center">
+        <button class="px-2 py-1 border rounded mr-2" (click)="onEdit(m)">Editar</button>
+        <button class="px-2 py-1 border rounded" (click)="onDelete(m)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+
+</table>
+
+<button class="btn btn-secondary" (click)="volverAlInicio()">
+  ⬅ Volver al inicio
+</button>

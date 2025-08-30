@@ -1,0 +1,96 @@
+h2 {
+  text-align: center;
+  color: #444;
+  margin-bottom: 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 4px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button[type="button"]:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+button:first-of-type {
+  background: #6a5acd;
+  color: #fff;
+}
+
+button:first-of-type:hover:not(:disabled) {
+  background: #5a4abb;
+  transform: scale(1.02);
+}
+
+td button {
+  background: #eee;
+  color: #333;
+}
+
+td button:hover:not(:disabled) {
+  background: #ddd;
+}
+
+td button:last-of-type {
+  background: #f56565;
+  color: #fff;
+}
+
+td button:last-of-type:hover:not(:disabled) {
+  background: #e53935;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px auto;
+  font-size: 14px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+thead {
+  background: #6a5acd;
+  color: #fff;
+}
+
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:nth-child(even) {
+  background: #f9f9ff;
+}
+
+tbody tr:hover {
+  background: #f1f0ff;
+}
+
+.text-red-600 {
+  color: #c62828;
+  font-weight: 600;
+  margin: 10px 0;
+  text-align: center;
+}
+
+a {
+  display: block;
+  margin: 20px auto;
+  text-align: center;
+  text-decoration: none;
+  color: #6a5acd;
+  font-weight: 600;
+}

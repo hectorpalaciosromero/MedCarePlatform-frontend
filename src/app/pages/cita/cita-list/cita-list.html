@@ -1,0 +1,44 @@
+<h2>Listado de citas</h2>
+
+<a routerLink="/admin">Volver al inicio</a>
+
+<div *ngIf="loading">Cargando...</div>
+<div *ngIf="error" class="text-red-600">{{ error }}</div>
+
+<button type="button" (click)="onCreate()" [disabled]="loading">Nueva cita</button>
+
+<table *ngIf="!loading && citas.length">
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Hora</th>
+      <th>Paciente</th>
+      <th>Médico</th>
+      <th>Estado</th>
+      <th>Motivo</th>
+      <th>Tarifa</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of citas; trackBy: trackById">
+      <td>{{ c.fecha }}</td>
+      <td>{{ c.hora }}</td>
+      <td>{{ c.pacienteNombre || ('#' + c.pacienteId) }}</td>
+      <td>{{ c.medicoNombre   || ('#' + c.medicoId) }}</td>
+      <td>{{ c.estado }}</td>
+      <td>{{ c.motivo }}</td>
+      <td>{{ c.tarifaAplicada }}</td>
+      <td>
+        <button type="button" (click)="onEdit(c)"    [disabled]="loading">Editar</button>
+        <button type="button" (click)="onDelete(c)"  [disabled]="loading">Eliminar</button>
+        
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<button class="btn btn-secondary" (click)="volverAlInicio()">
+  ⬅ Volver al inicio
+</button>
+<div *ngIf="!loading && !citas.length">No hay citas.</div>
